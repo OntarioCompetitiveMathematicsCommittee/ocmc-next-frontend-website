@@ -2,7 +2,7 @@
 const PastContestRow = ({contestName, PDFName, hasContest, hasSolutions, hasResults}) => {
     return (
         <tr className='bg-brandNeutral-100'>
-            {hasContest && <td className='py-4'>
+            {hasContest ? <td className='py-4'>
                 <a
                     className='p-5 md:px-10 lg:px-20'
                     href={'/past-contests/contests/'+ PDFName + '.pdf'}
@@ -11,8 +11,8 @@ const PastContestRow = ({contestName, PDFName, hasContest, hasSolutions, hasResu
                     rel='noopener noreferrer'>
                     {contestName}
                 </a>
-            </td>}
-            {hasSolutions && <td className='py-4'>
+            </td> : <td className='py-4'></td>}
+            {hasSolutions ? <td className='py-4'>
                 <a
                     className='p-5 md:px-10 lg:px-20'
                     href={'/past-contests/solutions/'+ PDFName + '.pdf'}
@@ -21,8 +21,8 @@ const PastContestRow = ({contestName, PDFName, hasContest, hasSolutions, hasResu
                     rel='noopener noreferrer'>
                     {contestName}
                 </a>
-            </td>}
-            {hasResults && <td className='py-4'>
+            </td> : <td className='py-4'></td>}
+            {hasResults ? <td className='py-4'>
                 <a
                     className='p-5 md:px-10 lg:px-20'
                     href={'/past-contests/results/'+ PDFName + '.pdf'}
@@ -31,7 +31,7 @@ const PastContestRow = ({contestName, PDFName, hasContest, hasSolutions, hasResu
                     rel='noopener noreferrer'>
                     {contestName}
                 </a>
-            </td>}
+            </td> : <td className='py-4'></td>}
         </tr>
     )
 }
